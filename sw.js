@@ -1,4 +1,4 @@
-const CACHE='raccoon-jump-v2.1.0',BASE=new URL('./',self.location.href);
+const CACHE='raccoon-jump-v2.2.0',BASE=new URL('./',self.location.href);
 const FILES=['./','index.html','responsive.css','pwa.js','manifest.webmanifest','icon-512.png'].map(p=>new URL(p,BASE).href);
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('raccoon-jump-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
